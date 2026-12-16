@@ -9,9 +9,10 @@
     --morado: #4200ad;
     --rojo: #fe0000;
 
+    /*descargue los archivos directos de los fonts, para que no depende de la conexión con google*/
     --fuente-titulos: "Barlow Condensed", "Arial Narrow", sans-serif;
     --fuente-texto: Arimo, Arial, Helvetica, sans-serif;
-    --fuente-mono: "Courier New", Courier, monospace;
+    --fuente-mono: "Courier New", Courier, monospace; /* esto es para que las letras tengan mas ese estilo de los 90s*/
 }
 
     * {
@@ -21,8 +22,13 @@
     body{
         margin: 0;
         min-height: 100vh;
-        background: radial-gradient(ellipse at center, var(--fondo-centro) 0%, var(--fondo) 70%) fixed;
+        background: radial-gradient(ellipse at center, var(--fondo-centro) 0%, var(--fondo) 70%) fixed; /*esto es para lograr ele fecto de degradado, mas claro al centro*/
         color:#e0e0e0;
         font-family: var(--fuente-texto);
     }
     
+    .contenedor { 
+        max-width: 1100px;
+        margin: auto;
+        padding: 0 14px;
+    }
