@@ -1,0 +1,28 @@
+:root { /* es la paleta de colores que se puede usar en todas partes*/
+    --negro : #000000;
+    --fondo : #060606;
+    --fondo-centro : #161616;
+
+    --azul-electrico: #00d6de;
+    --turquesa: #44c8c0;
+    --rosa: #bd175c;
+    --morado: #4200ad;
+    --rojo: #fe0000;
+
+    --fuente-titulos: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --fuente-texto: Arimo, Arial, Helvetica, sans-serif;
+    --fuente-mono: "Courier New", Courier, monospace;
+}
+
+    * {
+        box-sizing: border-box; /*para que el border y el padding no desacomoden las cajas */
+    }
+
+    body{
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(ellipse at center, var(--fondo-centro) 0%, var(--fondo) 70%) fixed;
+        color:#e0e0e0;
+        font-family: var(--fuente-texto);
+    }
+    

@@ -12,6 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/arimo": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
     "astro": "^7.5.2"
   }
 }
