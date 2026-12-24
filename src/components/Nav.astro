@@ -36,9 +36,11 @@ const actual = Astro.url.pathname.replace(base, '').replace(/\/$/, '') || '/';
     grid-template-columns: repeat(5, 1fr); /* son 5 botones iguales */
     gap: 24px; /* la separacion entre los botones */
     padding: 4px 12px; /* espacio por dentro, para que no quede todo pegado al borde */ 
-    background: var(--rosa); 
+    background-image: radial-gradient(circle, #410729 20%, var(--rosa) 100%); /* son dos fondos acomodados en capas (interior y exterior)*/  
     border-top: 2px solid var(--turquesa); 
-    border-bottom: 2px solid var(--turquesa); 
+    border-bottom: 2px solid var(--turquesa);
+    border-left:2px solid var(--turquesa); 
+    border-right:2px solid var(--turquesa); 
 }
 
 .boton {
