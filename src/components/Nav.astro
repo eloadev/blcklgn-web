@@ -1,0 +1,74 @@
+---
+//Menú principal 
+
+// Ruta base de la página (para que los links funcionen al publicar)
+const base = import.meta.env.BASE_URL.replace(/\/$/, ''); // (/\/$/, '') borra una / al final del texto, osea remplaza (algo, por nada)
+
+// Lista de secciones del menú 
+const secciones = [
+  { texto: 'Inicio', ruta: '/' },
+  { texto: 'Banda', ruta: '/banda' },
+  { texto: 'Voidstars', ruta: '/voidstars' },
+  { texto: 'Prensa', ruta: '/prensa' },
+  { texto: 'Desaparición', ruta: '/desaparicion' },
+];
+
+// Página actual (marcar el boton)
+const actual = Astro.url.pathname.replace(base, '').replace(/\/$/, '') || '/';
+---
+
+<!-- HTML con poquito JavaScript --> 
+<nav class="nav">
+  {secciones.map((seccion) => ( // recorre la lista 
+    <a
+      href={base + seccion.ruta}
+      class:list={['boton', { activo: actual === seccion.ruta }]} // herramienta de Astro 
+    >
+      {seccion.texto}
+    </a>
+  ))}
+</nav>
+
+<style>
+
+.nav {
+    display: grid; /* la barra se hace cuadrícula para acomodar los botones */
+    grid-template-columns: repeat(5, 1fr); /* son 5 botones iguales */
+    gap: 24px; /* la separacion entre los botones */
+    padding: 4px 12px; /* espacio por dentro, para que no quede todo pegado al borde */ 
+    background: var(--rosa); 
+    border-top: 2px solid var(--turquesa); 
+    border-bottom: 2px solid var(--turquesa); 
+}
+
+.boton {
+    display: block;
+    padding: 1px 4px;
+    background: #0b0f07;
+    text-decoration: none; /* quita la linea de abajo en las palabras de los botones*/
+    border: 2px solid var(--turquesa);
+    color: var(--azul-electrico);
+    text-align: center;
+    text-transform: uppercase;
+    font-family: var(--fuente-titulos);
+    font-weight: 600;
+    font-size: 1.1rem; /* tamaño base del navegador */
+    /* se usa rem en vez de px porque al hacer zoom rem crece a la par y px se queda fijo */
+  }
+
+  .boton:hover, /* se activa con el cursor arriba*/ 
+  .boton.activo { /* página actual*/
+    background: #000000;
+    color: #ffffff;
+  }
+
+  /* en celular - diseño responsivo */ 
+  @media (max-width: 700px) { /* solo aplica cuando la pantalla mide 700px o menos*/ 
+    .nav { /* cambia la cuadricula a 2 columnas y reduce el espacio a 6px */
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+  }
+
+</style>
+
