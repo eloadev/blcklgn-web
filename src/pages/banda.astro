@@ -1,6 +1,141 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import {miembros} from '../data/miembros.js';
 ---
 <BaseLayout title="BLCKLGN.COM | Banda">
-  <h1>Banda</h1>
+  <h1 class="titulo">MIEMBROS</h1>
+  <p class="instruccion">HAZ CLICK EN UN MIEMBRO</p>
+
+  <div class="miembros">
+    {miembros.map((miembro) => ( /*recorre la lista */
+      <button class="miembro" style={`--color: ${miembro.color};`} aria-expanded="false"> 
+        {/*Cara 1: la foto */}
+        <span class="foto">
+          <img src={miembro.foto.src} alt={`Foto de ${miembro.nombre}`} />
+        </span>
+        {/*Cara 1: la información */}
+        <span class="info">
+          <span>{miembro.nombre}</span>
+          <span>{miembro.descripcion}</span>
+          <span>{miembro.frase}</span>
+          <span>Fecha de nacimiento: {miembro.nacimiento}</span>
+        </span>
+      </button>
+    ))}
+  </div>
 </BaseLayout>
+
+<script>
+  // Este código corre en el NAVEGADOR, cuando la persona ya está viendo la página.
+
+  // 1. Busca todas las tarjetas
+  const tarjetas = document.querySelectorAll('.miembro');
+
+  // 2. A cada tarjeta le pone un "escuchador" de clics
+  tarjetas.forEach((tarjeta) => {
+    tarjeta.addEventListener('click', () => {
+      // ¿Esta tarjeta ya estaba abierta?
+      const estabaAbierta = tarjeta.classList.contains('abierta');
+
+      // 3. Cierra todas las tarjetas
+      tarjetas.forEach((t) => {
+        t.classList.remove('abierta');
+        t.setAttribute('aria-expanded', 'false');
+      });
+
+      // 4. Si no estaba abierta, la abre
+      if (!estabaAbierta) {
+        tarjeta.classList.add('abierta');
+        tarjeta.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+
+<style>
+  .titulo {
+    margin: 16px 0 8px;
+    text-align: center;
+    color: var(--rojo);
+    font-family: var(--fuente-texto);
+    font-weight: normal;
+    font-size: 1.8rem;
+    letter-spacing: 0.15em;
+  }
+
+  .instruccion {
+    width: fit-content;
+    margin: 0 auto 20px;
+    padding: 8px 12px;
+    border: 2px solid var(--verde);
+    color: var(--verde);
+    font-size: 0.7rem;
+  }
+
+  /* La 4 tarjetas */
+  .miembros {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 640px;
+    margin: 0 auto 40px;
+  }
+
+  .miembro {
+    aspect-ratio: 3 / 5;
+    padding: 12px;
+    background: var(--color);
+    border: none;
+    cursor: pointer;
+    font: inherit;
+  }
+  /* Cara 1: foto */
+
+  .foto,
+  .info {
+    height: 100%;
+  }
+
+  .foto {
+    display: block;
+    background: var(--negro);
+  }
+
+  .foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Cara 2: info */ 
+
+  .info {
+    display: none;
+    flex-direction: column;
+    justify-content: space-evenly;
+    color: #000000;
+    font-weight: bold;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .miembro.abierta .foto {
+    display: none;
+  }
+
+  .miembro.abierta .info {
+    display: flex;
+  }
+
+  .miembro:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: -3px;
+  }
+
+  @media (max-width: 600px) {
+    .miembros {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

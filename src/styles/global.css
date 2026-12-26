@@ -11,6 +11,13 @@
     --vino: #461111; 
     --gris: #9b9b9b;
 
+    /* Seccion Banda */
+    --miembro-1: #b602e3;
+    --miembro-2: #ad295c;
+    --miembro-3: #5932e0;
+    --miembro-4: #49cf92;
+    --verde:#5fbb8c;
+
     /*descargue los archivos directos de los fonts, para que no depende de la conexión con google*/
     --fuente-titulos: "Barlow Condensed", "Arial Narrow", sans-serif;
     --fuente-texto: Arimo, Arial, Helvetica, sans-serif;
