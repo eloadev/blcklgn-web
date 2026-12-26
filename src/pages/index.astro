@@ -1,6 +1,280 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Marco from '../components/Marco.astro';
+import fuego from '../assets/fuego.gif';
+import construccion from '../assets/under-construction.webp';
+import email from '../assets/email.png';
+import foto from '../assets/foto.png';
+import fondoEmail from '../assets/fondoEmail.png';
+import fondoConstruccion from '../assets/fondoConstruccion.png';
+import fondoEstudiantes from '../assets/fondoEstudiantes.png';
+import fondoGaleria from '../assets/fondoGaleria.png';
+import fondoContador from '../assets/fondoContador.png';
+import guitarra from '../assets/guitarra.png';
 ---
 <BaseLayout title="BLCKLGN.COM | Inicio">
-  <h1>Inicio</h1>
+  <div class="inicio"> {/* El contenedor principal  */}
+
+    {/* Columna izquierda */} 
+    <aside class="lateral">  {/* aside es como un div pero mas especifico "contenido lateral" */} 
+      <Marco color="morado" alto="100px" pie calaveritas>
+		<div class="galeria-zona" style={`--fondo-galeria: url(${fondoGaleria.src});`}>
+        	<a href="#" class="galeria">GALERÍA</a>
+		</div> 
+      </Marco>
+
+      <Marco color="turquesa" alto="250px" pie calaveritas>
+		<div class="estudiantes-zona" style={`--fondo-estudiantes: url(${fondoEstudiantes.src});`}>
+        	<p class="nosotros">SOMOS ESTUDIANTES BLABLA...</p>
+			<img class="guitarra" src={guitarra.src} alt="Guitarra" />
+		</div>
+      </Marco>
+    </aside>
+
+    {/* Columna central */}
+    <section class="centro">
+		<div class="foto-zona">
+			<div class="marquee">  {/* marquee es el nombre del efecto de que el texto se mueva y el fondo se queda fijo */}
+				<span>¡ÚLTIMA ACTUALIZACIÓN: 14 DE NOVIEMBRE DE 1998! Conseguimos los últimos registros físicos del mánager. Esta noche subimos el archivo completo...</span>
+			</div>
+
+			<Marco color="vino" grosor="8px">
+				<div class="banda-zona">
+					<img class="foto" src={foto.src} alt="Foto Banda" />
+				</div>
+			</Marco>
+		</div>
+
+      <img class="fuego" src={fuego.src} alt="" />
+
+	  <Marco color="rosa" alto="200px" >
+        <div class="comentarios">
+          <p>sección de comentarios</p>
+      </div>
+      </Marco>
+    </section>
+
+    {/* Columna derecha */}
+    <aside class="lateral">
+      <Marco color="turquesa" alto="130px" pie calaveritas>
+        <div class="email-zona" style={`--fondo-email: url(${fondoEmail.src});`}>
+          <img class="email" src={email.src} alt="Email" />
+        </div>
+      </Marco>
+
+      <Marco color="rojo" alto="100px" pie calaveritas>
+        <div class="contador" style={`--fondo-contador: url(${fondoContador.src});`}>
+          <p>CONTADOR DE VISITAS:</p>
+          <span class="numeros">000315</span>
+        </div>
+      </Marco>
+
+      <Marco color="turquesa" pie calaveritas> 
+		<div class="contruccion-zona" style={`--fondo-construccion: url(${fondoConstruccion.src});`}>
+        	<img class="construccion" src={construccion.src} alt="Página en Construcción" />
+	  </div>
+      </Marco>
+    </aside>
+
+  </div>
 </BaseLayout>
+
+<style>
+  /* Las 3 columnas */
+  .inicio {
+    display: grid; /* cuadricula */
+    grid-template-columns: 150px 1fr 150px;
+    gap: 14px;
+    align-items: start;
+    padding: 14px 0 40px; /*14 arriba, 0 a los lados y 40 abajo */
+  }
+
+  .lateral,
+  .centro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  /*  Izquierda  */
+  .galeria {
+    display: grid;
+    place-items: center;
+    min-height: 120px;
+    color: var(--azul-electrico);
+    font-family: var(--fuente-titulos);
+    font-size: 1.4rem;
+    text-decoration: none;
+  }
+
+  .galeria-zona {
+	display: grid;
+	place-items: top;
+	background-image: var(--fondo-galeria);
+	background-size: 90%;
+	background-position: center;
+	background-repeat: no-repeat;
+  }
+
+  .nosotros {
+    margin: 30px 8px 0;
+    text-align: center;
+    color: var(--azul-electrico);
+    font-family: var(--fuente-titulos);
+    font-weight: 600;
+  }
+
+  .estudiantes-zona {
+	display: grid;
+	place-items: top;
+	min-height: 250px;
+	padding: 10px 0 0 10px;
+	padding-right: 10px; 
+	background-image: var(--fondo-estudiantes);
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+  }
+
+   .guitarra {
+	 display: block;
+	width: 50%;
+	height: auto;
+	justify-self: end;
+	align-self: end;
+  }
+
+  /* Centro */
+	.foto-zona { /* texto arriba de la foto */
+  	position: relative;
+	}
+
+  .marquee {
+    position: absolute;
+	top: 10px;
+	left: 0;
+	right: 0;
+	z-index: 1; /* define que queda adelante, mas numero= mas enfrente */
+	overflow: hidden;
+	white-space: nowrap;
+	color: var(--azul-electrico);
+	font-family: var(--fuente-mono);
+	font-weight: bold;
+	text-shadow: 2px 2px 3px #000000;
+  }
+
+  .marquee span { /* "los span que esten dentro de marquee" */
+    display: inline-block;
+    padding-left: 100%;
+    animation: desplazar 18s linear infinite; /* animacion desplazar, de 18 segundos */ 
+  }
+
+  @keyframes desplazar {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  .foto{
+	width: 100% ;
+	height: 300px;
+	object-fit: cover;
+	display: block;
+  }
+
+  .fuego {
+    display: block; /* quita el espacio de abajo que dejan las imagenes*/
+	width: 100% ; 
+	height: 30px ;
+	object-fit:cover;
+  }
+
+  .comentarios {
+    min-height: 200px;
+    padding: 20px;
+	margin: 10px;
+    background: var(--gris);
+    color: #111111;
+    text-align: center;
+    font-size: 1.4rem;
+  }
+
+  /* Derecha */
+  .email-zona {
+    display: grid;
+    place-items: center;
+    min-height: 110px;
+	place-items: end center;
+	background-image: var(--fondo-email);
+	background-size: 60%;
+	background-position: center;
+	background-repeat: no-repeat;
+  }
+
+  .email {
+    height: auto;
+	width: 90px;
+	display: block;
+  }
+
+  .contador {
+    padding: 8px;
+    text-align: center;
+    color: var(--rojo);
+    font-family: var(--fuente-mono);
+	background-image: var(--fondo-contador);
+	background-size: contain;
+	background-position: right;
+	background-repeat: no-repeat;
+  }
+
+  .contador p {
+    margin: 0 0 6px;
+    font-size: 0.7rem;
+  }
+
+  .numeros {
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+  }
+
+  .contruccion-zona {
+	display: grid;
+	place-items: top;
+	min-height: 250px;
+	padding: 30px 10px 10px;
+	background-image: var(--fondo-construccion);
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+  }
+
+  .construccion {
+	display: block;
+	width: 100%;
+	height: auto;
+  }
+
+  /* Texto gris para los recuadros donde luego irá una imagen */
+  .relleno {
+    margin: 0;
+    padding: 40px 8px;
+    text-align: center;
+    color: #555555;
+    font-family: var(--fuente-mono);
+    font-size: 0.75rem;
+  }
+
+  /*  Celular: todo en una columna */
+  @media (max-width: 800px) {
+    .inicio {
+      grid-template-columns: 1fr;
+    }
+
+    .centro {
+      order: -1;
+    }
+  }
+</style>

@@ -8,6 +8,8 @@
     --rosa: #bd175c;
     --morado: #4200ad;
     --rojo: #fe0000;
+    --vino: #461111; 
+    --gris: #9b9b9b;
 
     /*descargue los archivos directos de los fonts, para que no depende de la conexión con google*/
     --fuente-titulos: "Barlow Condensed", "Arial Narrow", sans-serif;

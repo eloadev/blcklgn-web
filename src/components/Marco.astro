@@ -1,0 +1,66 @@
+---
+//Props: datos que se le mandan a un componente cuando se usa
+// Cuadro con marco de color que se repite
+// <Marco color="" alto "px" pie> Contenido </Marco>
+
+// Significados: 
+// color -> nombre de una variable en global.css
+// alto -> altura (opcional)
+// pie -> linea de abajo (opcional)
+// grosor -> grosor del borde (opcional)
+// calaveritas -> pone una calavera en cada esquina de arriba (opcional)
+
+import calavera from '../assets/calavera.gif';
+
+const { color = 'turquesa', alto = 'auto', pie = false, grosor= '3px' , calaveritas = false,} = Astro.props; /* aqui se le esta dando una valor por defecto*/
+---
+<div class="marco" style={`--borde: var(--${color}); --alto: ${alto}; --grosor: ${grosor}; `}>
+  {calaveritas && (
+  <>
+    <img class="calavera izquierda" src={calavera.src} alt="calavera" />
+    <img class="calavera derecha" src={calavera.src} alt="calavera" />
+  </>
+  )}
+  <div class="contenido">
+    <slot />
+  </div>
+
+  {pie && <div class="pie"></div>} <!-- &&: solo si, es un if pero en HTML de Astro -->
+</div>
+
+<style>
+  .marco {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--negro);
+    border: var(--grosor) solid var(--borde);
+  }
+
+  .contenido {
+    flex: 1;
+    min-height: var(--alto);
+  }
+
+  .pie {
+    height: 12px;
+    border-top: 2px solid var(--borde);
+    opacity: 0.6;
+  }
+
+  .calavera {
+    position: absolute;
+    top: -8px;
+    width: 40px;
+    height: auto;
+    z-index: 2;
+  }
+
+  .izquierda {
+    left: -8px;
+  }
+
+  .derecha {
+    right: -8px;
+  }
+</style>
